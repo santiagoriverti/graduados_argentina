@@ -1,0 +1,8 @@
+sector,nombre_canonico,evento,anio,relacionada_sector,relacionada_nombre,nota
+estatal,Instituto Univ. del Arte,sucedida_por,2014,estatal,Artes,La UNA se crea en 2014 sobre la estructura del IUNA
+estatal,Aeronáutico,sucedida_por,2014,estatal,Defensa,La Univ. de la Defensa se crea en 2014 sobre los institutos Aeronáutico Naval y del Ejército
+estatal,Naval,sucedida_por,2014,estatal,Defensa,Idem
+estatal,Enseñanza Superior del Ejército,sucedida_por,2014,estatal,Defensa,Idem
+privado,Madres de Plaza de Mayo,sucedida_por,2015,estatal,DD. HH. Madres de Plaza de Mayo,Cambia de sector (privado -> estatal)
+estatal,DD. HH. Madres de Plaza de Mayo,sucedida_por,2023,estatal,Madres de Plaza de Mayo,Se crea la Univ. Nacional Madres de Plaza de Mayo
+privado,Gran Rosario,cambia_tipo,2019,privado,Gran Rosario,Instituto Universitario -> Universidad

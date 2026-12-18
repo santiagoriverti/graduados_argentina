@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Archivos extraídos de los ZIP (se regeneran con el pipeline)
+data/extraido/
+data/csv_oficial/
+data/procesado/egresados_largo_por_edicion.parquet

@@ -1,0 +1,4 @@
+edicion,nivel,sector,institucion_id,anio,clima_educativo,edad,genero,modalidad,rama,region_rama,serie,tipo_titulo,max_desvio
+2014,pregrado_grado,privado,PRI-norte-santo-tomas-de-aquino,2014,,,572.0,,572.0,567.0,572.0,,5.0
+2024,pregrado_grado,estatal,EST-litoral,2024,2387.0,2401.0,2387.0,2387.0,2387.0,2387.0,2387.0,,14.0
+2024,pregrado_grado,estatal,EST-rosario,2024,4179.0,4184.0,4179.0,4179.0,4179.0,4179.0,4179.0,,5.0
