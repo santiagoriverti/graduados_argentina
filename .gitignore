@@ -5,3 +5,4 @@ __pycache__/
 data/extraido/
 data/csv_oficial/
 data/procesado/egresados_largo_por_edicion.parquet
+data/procesado/graduados_argentina_consolidado.xlsx

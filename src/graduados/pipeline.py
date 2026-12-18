@@ -16,6 +16,7 @@ from .catalogo import construir_catalogo
 from .config import DIR_PROCESADO
 from .consolidar import consolidar, panel_institucion_anio
 from .egresados import normalizar
+from .exportar import exportar
 from .extraer import extraer_todo
 from .instituciones import canonizar, construir_maestra
 from .validar import coherencia_entre_cuadros, contra_csv, resumen, suma_vs_total
@@ -30,7 +31,8 @@ def _guardar(df: pd.DataFrame, nombre: str, csv: bool | str = True) -> None:
         df.to_csv(DIR_PROCESADO / f"{nombre}.csv", index=False, encoding="utf-8")
 
 
-def correr(ediciones: list[int] | None = None, dir_csv: str | None = None, log=print) -> dict:
+def correr(ediciones: list[int] | None = None, dir_csv: str | None = None, excel: bool = True,
+           log=print) -> dict:
     t0 = time.time()
     DIR_PROCESADO.mkdir(parents=True, exist_ok=True)
 
@@ -83,6 +85,12 @@ def correr(ediciones: list[int] | None = None, dir_csv: str | None = None, log=p
              "celdas_consolidadas": len(cons), "instituciones": len(maestra),
              "suma_vs_total_ok": float(sv.ok.mean()), "segundos": round(time.time() - t0)}
     (DIR_PROCESADO / "resumen_corrida.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    if excel:
+        log("Escribiendo Excel consolidado...")
+        x = exportar()
+        stats["excel"] = str(x)
+        log(f"    {x.name} ({x.stat().st_size / 1e6:.1f} MB)")
+    stats["segundos"] = round(time.time() - t0)
     log(f"Listo en {stats['segundos']} s. Salidas en {DIR_PROCESADO}")
     return stats
 
@@ -91,8 +99,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--ediciones", type=int, nargs="*", help="Limitar a estas ediciones (default: todas)")
     ap.add_argument("--csv", help="Carpeta con los anuario_csv_2020..2022 descomprimidos, para validar contra ellos")
+    ap.add_argument("--sin-excel", action="store_true", help="No escribir el Excel consolidado")
     a = ap.parse_args()
-    correr(a.ediciones, a.csv)
+    correr(a.ediciones, a.csv, excel=not a.sin_excel)
 
 
 if __name__ == "__main__":

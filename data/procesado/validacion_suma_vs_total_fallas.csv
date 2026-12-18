@@ -1,11 +1,4 @@
 edicion,nivel,sector,tipo,cuadro,hoja,anio,medida,dim_1,cat_1,dim_2,cat_2,dim_3,cat_3,suma_instituciones,total_publicado,diferencia,ok
-2014,posgrado,estatal,tipo_titulo,3.1.4,Cuadros 3.1.2 a 3.1.4 Estatal,2014,egresados,tipo_titulo,Especialización,,,,,5257.0,5040.0,217.0,False
-2014,posgrado,estatal,tipo_titulo,3.1.4,Cuadros 3.1.2 a 3.1.4 Estatal,2014,egresados,tipo_titulo,Maestría,,,,,1777.0,1705.0,72.0,False
-2014,posgrado,estatal,tipo_titulo,3.1.4,Cuadros 3.1.2 a 3.1.4 Estatal,2014,egresados,tipo_titulo,Total,,,,,8949.0,8660.0,289.0,False
-2014,posgrado,privado,tipo_titulo,3.2.4.a,Cuadros 3.2.2  a 3.2.4 Privadas,2014,egresados,tipo_titulo,Doctorado,,,,,266.0,254.0,12.0,False
-2014,posgrado,privado,tipo_titulo,3.2.4.a,Cuadros 3.2.2  a 3.2.4 Privadas,2014,egresados,tipo_titulo,Especialización,,,,,1900.0,1669.0,231.0,False
-2014,posgrado,privado,tipo_titulo,3.2.4.a,Cuadros 3.2.2  a 3.2.4 Privadas,2014,egresados,tipo_titulo,Maestría,,,,,1475.0,1417.0,58.0,False
-2014,posgrado,privado,tipo_titulo,3.2.4.a,Cuadros 3.2.2  a 3.2.4 Privadas,2014,egresados,tipo_titulo,Total,,,,,3641.0,3340.0,301.0,False
 2014,pregrado_grado,privado,region_rama,2.2.17,c.2.2.17,2014,egresados,region,Bonaerense,rama,Ciencias Humanas,,,377.0,374.0,3.0,False
 2014,pregrado_grado,privado,region_rama,2.2.17,c.2.2.17,2014,egresados,region,Bonaerense,rama,Total,,,1848.0,1851.0,-3.0,False
 2014,pregrado_grado,privado,region_rama,2.2.17,c.2.2.17,2014,egresados,region,Metropolitana,rama,Total,,,20621.0,20626.0,-5.0,False

@@ -70,7 +70,7 @@ def rama_canonica(s: str) -> str | None:
 
 
 RE_SUBTOTAL_SIN_TOTAL = re.compile(
-    r"^(universidades|institutos universitarios|instituciones( universitarias)?)"
+    r"^(universidad(es)?|institutos? universitarios?|instituciones( universitarias)?)"
     r"( de gestion)?( (nacionales|estatales|privad[oa]s|provinciales|extranjer[oa]s|internacionales))?$")
 
 
@@ -291,7 +291,7 @@ def normalizar_cuadro(cc: CuadroCatalogado) -> pd.DataFrame:
     nivel = "posgrado" if cc.capitulo == "3" else ("pregrado" if cc.tipo == "pregrado" else "pregrado_grado")
     anio_tit = anio_de_titulo(c.titulo)
     d = c.datos.copy()
-    d = d[d.etiqueta != ""]
+    d = d[(d.etiqueta != "") & ~d.etiqueta.str.fullmatch(r"[-–.…*/\s]+")]  # etiquetas que son sólo signos
     if d.empty:
         return pd.DataFrame(columns=COLUMNAS)
 

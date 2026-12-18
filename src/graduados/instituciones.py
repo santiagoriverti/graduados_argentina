@@ -25,7 +25,8 @@ def slug(s: str) -> str:
 
 def cargar_alias() -> dict[tuple[str, str], str]:
     a = pd.read_csv(DIR_REF / "instituciones_alias.csv", dtype=str)
-    return {(r.sector, r.etiqueta_publicada.strip()): r.nombre_canonico.strip() for r in a.itertuples()}
+    # La clave es el slug: absorbe diferencias de tildes, puntos, mayúsculas y espacios.
+    return {(r.sector, slug(r.etiqueta_publicada)): r.nombre_canonico.strip() for r in a.itertuples()}
 
 
 def canonizar(df: pd.DataFrame) -> pd.DataFrame:
@@ -33,7 +34,7 @@ def canonizar(df: pd.DataFrame) -> pd.DataFrame:
     alias = cargar_alias()
     df = df.copy()
     es_inst = ~df.es_total & ~(df.nivel.eq("posgrado") & df.tipo.isin(["rama_disciplina", "region_rama"]))
-    nombres = [alias.get((s, e), e) if ok else None for s, e, ok in zip(df.sector, df.etiqueta, es_inst)]
+    nombres = [alias.get((s, slug(e)), e) if ok else None for s, e, ok in zip(df.sector, df.etiqueta, es_inst)]
     df["nombre_canonico"] = nombres
     df["institucion_id"] = [f"{PREFIJO.get(s, 'XXX')}-{slug(n)}" if n else None for s, n in zip(df.sector, nombres)]
     return df

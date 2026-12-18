@@ -2,14 +2,12 @@
 
 ## 1. Suma de instituciones vs. total publicado
 - Celdas comparadas: 6,315
-- Coinciden (±0,5): 6,223 (98.5%)
+- Coinciden (±0,5): 6,230 (98.7%)
 
 Cuadros con más diferencia:
 
 | edicion | nivel | sector | tipo | cuadro | celdas | max_dif |
 |---|---|---|---|---|---|---|
-| 2014 | posgrado | privado | tipo_titulo | 3.2.4.a | 4 | 301.0 |
-| 2014 | posgrado | estatal | tipo_titulo | 3.1.4 | 3 | 289.0 |
 | 2019 | pregrado_grado | privado | serie | 2.2.3 | 7 | 233.0 |
 | 2023 | pregrado_grado | privado | serie | 2.2.4 | 6 | 233.0 |
 | 2021 | pregrado_grado | privado | serie | 2.2.3 | 7 | 233.0 |
@@ -23,6 +21,8 @@ Cuadros con más diferencia:
 | 2022 | posgrado | privado | serie | 3.2.3.a | 3 | 19.0 |
 | 2021 | posgrado | privado | serie | 3.2.3.a | 3 | 19.0 |
 | 2024 | posgrado | privado | serie | 3.2.3.a | 3 | 19.0 |
+| 2023 | posgrado | privado | serie | 3.2.3.a | 3 | 19.0 |
+| 2020 | posgrado | privado | serie | 3.2.3.a | 3 | 19.0 |
 
 ## 2. Coherencia entre cuadros de la misma edición (total por institución)
 - Institución-año comparados: 2,244; con desvío > 0: 3

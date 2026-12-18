@@ -7,6 +7,37 @@ construido a partir de los *Anuarios de Estadísticas Universitarias* de la SPU,
 La estructura de los datos de origen está documentada en
 [docs/estructura_datos_anuarios.md](docs/estructura_datos_anuarios.md).
 
+## Excel consolidado en un clic (Google Colab)
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/santiagoriverti/graduados_argentina/blob/main/notebooks/consolidar_anuarios.ipynb)
+
+Abrí el notebook con el botón de arriba y ejecutá **Entorno de ejecución → Ejecutar todo**. En unos 5 minutos
+procesa todos los anuarios y descarga **`graduados_argentina_consolidado.xlsx`**, un único archivo con todos los
+datos normalizados, pensado como fuente para otros análisis:
+
+| Hoja | Contenido |
+|---|---|
+| `LEEME` | Guía de uso: cómo filtrar sin contar dos veces, advertencias |
+| `egresados` | Tabla larga (~166 mil filas): año × institución × corte, con columnas `genero`, `edad`, `rama`, `disciplina`, `region_cpres`, `modalidad`, `tipo_titulo`, `nivel_educativo_madre/padre`, `clima_educativo`, y `provincia_sede` / `localidad_sede` de la institución |
+| `panel_inst_anio` | Una fila por institución y año: egresados de pregrado+grado, sólo pregrado, grado aprox. y posgrado |
+| `instituciones` | Tabla maestra (sector, grupo, provincia y localidad de la sede principal) |
+| `agregados_publicados` | Totales y subtotales del anuario; posgrado por rama y región |
+| `otras_medidas` | Estudiantes, nuevos inscriptos y reinscriptos |
+| `diccionario`, `cortes`, `fuentes`, `validacion` | Columnas, cortes, cuadros de origen y controles |
+
+Ejemplo de uso en otro notebook:
+
+```python
+egr = pd.read_excel("graduados_argentina_consolidado.xlsx", sheet_name="egresados")
+# egresados de pregrado+grado por año y provincia de la sede
+egr.query("corte == 'serie' and nivel == 'pregrado_grado'").pivot_table(
+    index="anio", columns="provincia_sede", values="valor", aggfunc="sum")
+```
+
+> La provincia es la de la **sede principal** (`referencias/instituciones_ubicacion.csv`, editable): una
+> institución con sedes en varias provincias queda en una sola. Para la región donde efectivamente se dicta la
+> oferta usar `corte == 'region_rama'`. El nivel más fino de "carrera" que publica el anuario es la **disciplina**.
+
 ## Uso
 
 ```bash
@@ -14,6 +45,7 @@ pip install -r requirements.txt
 python run_pipeline.py                       # todas las ediciones (~2 min)
 python run_pipeline.py --ediciones 2023 2024 # sólo algunas
 python run_pipeline.py --csv data/csv_oficial  # además valida contra los CSV oficiales 2020-2022
+python run_pipeline.py --sin-excel           # sin escribir el Excel consolidado (más rápido)
 python -m pytest tests
 ```
 
@@ -26,6 +58,7 @@ Los ZIP del anuario van en `datos/` (nombre original de descarga). El pipeline:
 5. **Canoniza instituciones** (`instituciones.py`) con los alias editables de `referencias/instituciones_alias.csv` y eventos (sucesiones, cambios de sector) en `referencias/instituciones_eventos.csv`.
 6. **Consolida ediciones** (`consolidar.py`): cada celda toma el valor de la edición más reciente que publica un número, y se registran las discrepancias entre ediciones.
 7. **Valida** (`validar.py`) y escribe `data/procesado/reporte_validacion.md`.
+8. **Exporta** el Excel único (`exportar.py`): `data/procesado/graduados_argentina_consolidado.xlsx` (no se versiona; lo genera el pipeline o el notebook).
 
 ## Salidas (`data/procesado/`)
 
@@ -64,7 +97,7 @@ Los ZIP del anuario van en `datos/` (nombre original de descarga). El pipeline:
 
 ## Estado de la validación (corrida actual)
 
-- Suma de instituciones = total publicado en el **98,5 %** de las celdas comparadas; el resto son inconsistencias de la fuente (la mayor parte < 1 %, más Gran Rosario).
+- Suma de instituciones = total publicado en el **98,7 %** de las celdas comparadas; el resto son inconsistencias de la fuente (la mayor parte < 1 %, más Gran Rosario).
 - Contra los CSV oficiales 2020-2022: **4.694 / 4.752** celdas idénticas, 28 son `0` vs `-`, 30 son Gran Rosario (el CSV la lista dos veces).
 - Coherencia entre cuadros de una misma edición (total por institución): 3 desvíos en 2.244 comparaciones.
 - Entre ediciones: 26 celdas con revisiones (de ~430 mil).
